@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề thi tiếng Anh lớp 4 - Unit 1-5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF6FF;
+    --card:#FFFFFF;
+    --ink:#073B4C;
+    --coral:#FF6B6B;
+    --sun:#FFD166;
+    --leaf:#06D6A0;
+    --ocean:#118AB2;
+    --wrong:#EF476F;
+    --line:#D8ECF7;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 12%, #ffffff 0%, transparent 40%),
+      radial-gradient(circle at 92% 85%, #ffffff 0%, transparent 35%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    min-height:100vh;
+    padding:18px;
+  }
+  h1,h2,h3,.display{font-family:'Fredoka', sans-serif;}
+  .app{max-width:880px;margin:0 auto;}
+
+  /* header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);border-radius:var(--radius);
+    padding:14px 20px;margin-bottom:16px;
+    box-shadow:0 4px 0 var(--line);
+    flex-wrap:wrap;gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-badge{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sun),var(--coral));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;flex-shrink:0;
+  }
+  .brand-text h1{font-size:18px;margin:0;line-height:1.2;}
+  .brand-text p{margin:0;font-size:12.5px;color:#4a7c94;font-weight:700;}
+  .timer{
+    font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600;
+    background:var(--ink);color:#fff;padding:8px 16px;border-radius:14px;
+    min-width:96px;text-align:center;letter-spacing:1px;
+  }
+  .timer.low{background:var(--wrong);}
+
+  /* journey map */
+  .journey{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:18px;box-shadow:0 4px 0 var(--line);
+    position:relative;
+  }
+  .journey::before{
+    content:"";position:absolute;top:50%;left:60px;right:60px;height:4px;
+    background:repeating-linear-gradient(90deg,var(--line) 0 10px, transparent 10px 18px);
+    transform:translateY(-50%);z-index:0;
+  }
+  .stop{
+    position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:12px;font-weight:800;color:#8fa9b8;
+  }
+  .stop .dot{
+    width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    transition:all .25s ease;
+  }
+  .stop.active .dot{border-color:var(--ocean);background:#e7f6fb;transform:scale(1.12);}
+  .stop.active{color:var(--ocean);}
+  .stop.done .dot{border-color:var(--leaf);background:var(--leaf);color:#fff;}
+  .stop.done{color:var(--leaf);}
+
+  /* card */
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    padding:24px;margin-bottom:16px;box-shadow:0 4px 0 var(--line);
+  }
+  .section-title{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .section-title .emoji{font-size:26px;}
+  .section-title h2{margin:0;font-size:22px;}
+  .section-sub{color:#4a7c94;font-weight:700;font-size:13px;margin:0 0 18px 40px;}
+
+  /* intro */
+  .intro-hero{text-align:center;padding:10px 0 6px;}
+  .intro-hero .big-emoji{font-size:54px;}
+  .intro-hero h1{font-size:26px;margin:6px 0 4px;}
+  .intro-hero p{color:#4a7c94;font-weight:700;margin:0;}
+  .name-field{margin:22px 0;}
+  .name-field label{display:block;font-weight:800;margin-bottom:8px;}
+  .name-field input{
+    width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);
+    font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--ink);
+  }
+  .name-field input:focus{outline:none;border-color:var(--ocean);}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;}
+  .info-chip{
+    background:#F3FBFF;border-radius:14px;padding:12px 14px;text-align:center;font-weight:800;font-size:13px;
+  }
+  .info-chip .n{display:block;font-family:'Fredoka',sans-serif;font-size:20px;color:var(--ocean);}
+
+  .btn{
+    font-family:'Fredoka',sans-serif;border:none;cursor:pointer;
+    padding:13px 26px;border-radius:14px;font-size:16px;font-weight:600;
+    box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .12s ease;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.12);}
+  .btn-primary{background:var(--coral);color:#fff;}
+  .btn-secondary{background:#fff;color:var(--ink);border:2px solid var(--line);}
+  .btn-play{background:var(--ocean);color:#fff;}
+  .btn-row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .btn-row.split{justify-content:space-between;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* questions */
+  .q-block{margin-bottom:24px;padding-bottom:22px;border-bottom:2px dashed var(--line);}
+  .q-block:last-child{border-bottom:none;}
+  .q-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+  .q-num{
+    background:var(--sun);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;
+    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:14px;
+  }
+  .q-text{font-weight:800;font-size:15.5px;padding-top:3px;}
+  .play-audio{
+    display:inline-flex;align-items:center;gap:6px;margin:6px 0 12px 40px;
+    background:#EAF7FB;color:var(--ocean);border:none;padding:9px 16px;border-radius:12px;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;
+  }
+  .play-audio:hover{background:#DAF0F7;}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-left:40px;}
+  @media (max-width:520px){.options{grid-template-columns:1fr;}}
+  .opt{
+    display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:13px;
+    border:2px solid var(--line);cursor:pointer;font-weight:700;font-size:14.5px;background:#fff;
+  }
+  .opt:hover{border-color:var(--ocean);}
+  .opt input{accent-color:var(--ocean);width:16px;height:16px;flex-shrink:0;}
+  .opt.selected{border-color:var(--ocean);background:#EAF7FB;}
+  .opt.correct{border-color:var(--leaf);background:#E6FBF4;}
+  .opt.incorrect{border-color:var(--wrong);background:#FDEAEE;}
+
+  .passage{
+    background:#F6FBFF;border-radius:16px;padding:16px 18px;margin-bottom:16px;
+    font-size:15px;line-height:1.7;font-weight:600;border-left:5px solid var(--ocean);
+  }
+  .fill-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:40px;font-weight:700;font-size:15px;}
+  .fill-row input{
+    border:none;border-bottom:3px solid var(--sun);text-align:center;font-weight:800;
+    font-family:'Nunito',sans-serif;font-size:15px;width:110px;padding:4px 2px;background:transparent;color:var(--ink);
+  }
+  .fill-row input:focus{outline:none;border-color:var(--ocean);}
+  .scramble-words{display:flex;flex-wrap:wrap;gap:8px;margin-left:40px;margin-bottom:10px;}
+  .chip{
+    background:#FFF4E0;border:2px solid var(--sun);padding:6px 12px;border-radius:10px;font-weight:800;font-size:13.5px;
+  }
+  .rearrange-input{margin-left:40px;width:calc(100% - 40px);}
+  .rearrange-input input{
+    width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:14.5px;font-family:'Nunito',sans-serif;
+  }
+  .rearrange-input input:focus{outline:none;border-color:var(--ocean);}
+  textarea{
+    width:calc(100% - 40px);margin-left:40px;border-radius:14px;border:2px solid var(--line);
+    padding:12px 14px;font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:700;color:var(--ink);
+    resize:vertical;min-height:110px;
+  }
+  textarea:focus{outline:none;border-color:var(--ocean);}
+  .hint{margin-left:40px;color:#6d92a4;font-size:12.5px;font-weight:700;margin-top:-4px;margin-bottom:10px;}
+
+  /* speaking */
+  .speak-card{
+    background:#FBF6FF;border-radius:16px;padding:16px 18px;margin-bottom:16px;border-left:5px solid var(--coral);
+  }
+  .speak-timer{
+    display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:'Fredoka',sans-serif;
+  }
+  .speak-timer .clock{
+    background:var(--ink);color:#fff;padding:5px 12px;border-radius:10px;font-size:15px;min-width:58px;text-align:center;
+  }
+  .mini-btn{
+    background:var(--coral);color:#fff;border:none;border-radius:10px;padding:6px 14px;font-family:'Fredoka',sans-serif;
+    font-weight:600;font-size:13px;cursor:pointer;
+  }
+  .checklist{margin-left:0;margin-top:8px;}
+  .checklist label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:6px;}
+
+  /* results */
+  .score-hero{text-align:center;padding:10px 0 20px;}
+  .score-circle{
+    width:150px;height:150px;border-radius:50%;margin:10px auto 14px;
+    background:conic-gradient(var(--leaf) calc(var(--pct) * 1%), var(--line) 0);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .score-circle::before{
+    content:"";position:absolute;width:112px;height:112px;background:#fff;border-radius:50%;
+  }
+  .score-circle span{position:relative;font-family:'Fredoka',sans-serif;font-size:28px;font-weight:600;}
+  .score-circle small{position:relative;top:22px;font-size:11px;color:#6d92a4;font-weight:800;}
+  .breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0;}
+  .bd-item{background:#F6FBFF;border-radius:14px;padding:14px;text-align:center;}
+  .bd-item .emoji{font-size:22px;}
+  .bd-item .val{font-family:'Fredoka',sans-serif;font-size:19px;margin:4px 0 2px;color:var(--ocean);}
+  .bd-item .lbl{font-size:11.5px;font-weight:800;color:#4a7c94;}
+  .note-box{
+    background:#FFF8E6;border-left:5px solid var(--sun);border-radius:14px;padding:14px 16px;
+    font-size:13.5px;font-weight:700;line-height:1.6;margin-top:6px;
+  }
+
+  .progress-track{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:18px;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--ocean),var(--leaf));transition:width .3s ease;}
+
+  .hidden{display:none !important;}
+  footer{text-align:center;color:#7fa2b3;font-size:12px;font-weight:700;padding:16px 0 4px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🚀</div>
+      <div class="brand-text">
+        <h1>Đề thi tiếng Anh lớp 4</h1>
+        <p>Global Success · Unit 1 - Unit 5</p>
+      </div>
+    </div>
+    <div class="timer" id="timerDisplay">45:00</div>
+  </div>
+
+  <div class="journey" id="journeyMap">
+    <div class="stop" data-stop="1"><div class="dot">🎧</div>Nghe</div>
+    <div class="stop" data-stop="2"><div class="dot">📖</div>Đọc</div>
+    <div class="stop" data-stop="3"><div class="dot">✏️</div>Viết</div>
+    <div class="stop" data-stop="4"><div class="dot">🗣️</div>Nói</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="card" id="screen-intro">
+    <div class="intro-hero">
+      <div class="big-emoji">🌟</div>
+      <h1>Chào mừng đến với chuyến phiêu lưu tiếng Anh!</h1>
+      <p>Cùng chinh phục 4 kỹ năng: Nghe - Đọc - Viết - Nói nhé!</p>
+    </div>
+    <div class="name-field">
+      <label for="studentName">Họ và tên học sinh</label>
+      <input type="text" id="studentName" placeholder="Nhập tên của em...">
+    </div>
+    <div class="info-grid">
+      <div class="info-chip"><span class="n">45</span>phút làm bài</div>
+      <div class="info-chip"><span class="n">4</span>kỹ năng</div>
+      <div class="info-chip"><span class="n">24</span>câu hỏi</div>
+      <div class="info-chip"><span class="n">5</span>units ôn tập</div>
+    </div>
+    <div class="note-box">
+      💡 Phần <b>Nghe</b> dùng giọng đọc máy tính (text-to-speech) bằng tiếng Anh - em hãy bấm nút 🔊 để nghe. Phần <b>Nói</b> em tự luyện nói theo giờ, cô giáo sẽ nghe và nhận xét trực tiếp nhé!
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="startBtn">Bắt đầu làm bài 🚀</button>
+    </div>
+  </div>
+
+  <!-- LISTENING -->
+  <div class="card hidden" id="screen-listening">
+    <div class="section-title"><span class="emoji">🎧</span><h2>Part 1 - Listening (Nghe)</h2></div>
+    <p class="section-sub">Bấm 🔊 để nghe câu, sau đó chọn câu trả lời đúng nhất.</p>
+    <div id="listeningQuestions"></div>
+    <div class="btn-row split">
+      <button class="btn btn-secondary" disabled>← Phần trước</button>
+      <button class="btn btn-primary" id="toReading">Tiếp theo: Đọc →</button>
+    </div>
+  </div>
+
+  <!-- READING -->
+  <div class="card hidden" id="screen-reading">
+    <div class="section-title"><span class="emoji">📖</span><h2>Part 2 - Reading (Đọc hiểu)</h2></div>
+    <p class="section-sub">Đọc đoạn văn rồi trả lời câu hỏi bên dưới.</p>
+    <div id="readingContent"></div>
+    <div class="btn-row split">
+      <button class="btn btn-secondary" id="toListeningBack">← Phần trước</button>
+      <button class="btn btn-primary" id="toWriting">Tiếp theo: Viết →</button>
+    </div>
+  </div>
+
+  <!-- WRITING -->
+  <div class="card hidden" id="screen-writing">
+    <div class="section-title"><span class="emoji">✏️</span><h2>Part 3 - Writing (Viết)</h2></div>
+    <p class="section-sub">Điền từ, sắp xếp câu và viết đoạn văn ngắn.</p>
+    <div id="writingContent"></div>
+    <div class="btn-row split">
+      <button class="btn btn-secondary" id="toReadingBack">← Phần trước</button>
+      <button class="btn btn-primary" id="toSpeaking">Tiếp theo: Nói →</button>
+    </div>
+  </div>
+
+  <!-- SPEAKING -->
+  <div class="card hidden" id="screen-speaking">
+    <div class="section-title"><span class="emoji">🗣️</span><h2>Part 4 - Speaking (Nói)</h2></div>
+    <p class="section-sub">Tự luyện nói theo từng chủ đề. Cô giáo sẽ lắng nghe và chấm điểm trực tiếp.</p>
+    <div id="speakingContent"></div>
+    <div class="btn-row split">
+      <button class="btn btn-secondary" id="toWritingBack">← Phần trước</button>
+      <button class="btn btn-primary" id="submitBtn">Nộp bài 🏁</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card hidden" id="screen-results">
+    <div class="score-hero">
+      <div class="big-emoji" id="resultEmoji">🎉</div>
+      <h1 id="resultGreeting">Hoàn thành xuất sắc!</h1>
+      <div class="score-circle" id="scoreCircle" style="--pct:0">
+        <span id="scoreText">0%</span>
+      </div>
+      <p style="color:#4a7c94;font-weight:800;margin:0;" id="scoreSub">0/24 câu đúng (phần tự động chấm)</p>
+    </div>
+    <div class="breakdown" id="breakdownGrid"></div>
+    <div class="note-box">
+      📝 <b>Phần viết đoạn văn</b> và <b>phần Nói</b> cần giáo viên chấm trực tiếp theo tiêu chí: đủ ý, đúng ngữ pháp cơ bản, phát âm rõ ràng.
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="reviewBtn">Xem lại bài làm</button>
+      <button class="btn btn-primary" id="restartBtn">Làm lại từ đầu</button>
+    </div>
+  </div>
+
+  <footer>Đề luyện tập tự soạn theo chủ điểm Unit 1-5 · Global Success lớp 4 · Không sử dụng để thay thế bài kiểm tra chính thức của nhà trường</footer>
+</div>
+
+<script>
+(function(){
+
+  // ---------- DATA ----------
+  const listening = [
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Hi, how are you today?",
+     options:["I'm fine, thanks.","My name is Mai.","I'm from Vietnam.","It's a book."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Nice to see you again!",
+     options:["Nice to see you too!","I'm in Class 4A.","That's a pen.","It's a ruler."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Where are you from?",
+     options:["I'm from Vietnam.","I'm ten years old.","I'm fine, thank you.","I'm a student."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"What nationality are you?",
+     options:["I'm Vietnamese.","I'm ten years old.","I'm a teacher.","I'm happy today."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Is your friend tall or short?",
+     options:["She is tall.","She is my sister.","She is ten.","She likes reading."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Does your friend have long hair?",
+     options:["Yes, she does.","Yes, she is.","No, she doesn't like it.","Yes, she has."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"How many people are there in your family?",
+     options:["There are four people.","I have a sister.","They are kind.","Yes, there are."], correct:0},
+    {q:"Nghe và chọn câu trả lời phù hợp.", audio:"Where is the cat?",
+     options:["The cat is under the table.","The cat is nice.","The cat is my pet.","The cat likes fish."], correct:0},
+  ];
+
+  const readingPassages = [
+    {
+      text:"Hello! My name is Lan. I am ten years old. I have a small family. There are four people in my family: my father, my mother, my brother and me. My best friend is Nam. He is tall and friendly. We are in the same class.",
+      questions:[
+        {q:"How old is Lan?", options:["8","9","10","11"], correct:2},
+        {q:"How many people are there in Lan's family?", options:["3","4","5","6"], correct:1},
+        {q:"Who is Lan's best friend?", options:["Her brother","Nam","Her mother","Her teacher"], correct:1},
+        {q:"What is Nam like?", options:["Short and shy","Tall and friendly","Small and quiet","Old and serious"], correct:1},
+      ]
+    },
+    {
+      text:"This is my house. It is small but very nice. There are three rooms: a living room, a bedroom and a kitchen. My bed is next to the window. My books are on the shelf. I love my house very much.",
+      questions:[
+        {q:"How many rooms are there in the house?", options:["2","3","4","5"], correct:1},
+        {q:"Where is the bed?", options:["Next to the door","Under the table","Next to the window","In the kitchen"], correct:2},
+        {q:"Where are the books?", options:["On the shelf","Under the bed","In the box","On the floor"], correct:0},
+        {q:"Does the writer love his/her house?", options:["Yes, very much.","No, not at all.","She hates it.","It's too small."], correct:0},
+      ]
+    }
+  ];
+
+  const fillBlanks = [
+    {sentence:"___ is your name?", answer:"what"},
+    {sentence:"I ___ from Vietnam.", answer:"am"},
+    {sentence:"This is my father. ___ is a doctor.", answer:"he"},
+    {sentence:"There ___ two cats under the table.", answer:"are"},
+    {sentence:"My house has three rooms: a living room, a bedroom ___ a kitchen.", answer:"and"},
+  ];
+
+  const rearrange = [
+    {words:["from","I","Vietnam","am"], answer:"i am from vietnam"},
+    {words:["is","next to","My bed","the window"], answer:"my bed is next to the window"},
+    {words:["tall","friendly","and","He","is"], answer:"he is tall and friendly"},
+  ];
+
+  const speaking = [
+    {title:"Giới thiệu bản thân", prompt:"Nói về tên, tuổi và quê quán của em. (Ví dụ: Hi, my name is... I am... years old. I'm from...)", seconds:60},
+    {title:"Bạn thân của em", prompt:"Miêu tả bạn thân của em: tên, ngoại hình, tính cách. (Ví dụ: My best friend is... He/She is tall/short and friendly...)", seconds:60},
+    {title:"Gia đình của em", prompt:"Nói về các thành viên trong gia đình và công việc của họ. (Ví dụ: There are... people in my family. My father is a...)", seconds:60},
+    {title:"Ngôi nhà của em", prompt:"Miêu tả ngôi nhà của em: có mấy phòng, phòng em thích nhất là phòng nào, vì sao. (Ví dụ: My house has... rooms. My favorite room is...)", seconds:60},
+  ];
+
+  // ---------- STATE ----------
+  const state = {
+    listening: new Array(listening.length).fill(null),
+    reading: new Array(readingPassages.reduce((a,p)=>a+p.questions.length,0)).fill(null),
+    fill: new Array(fillBlanks.length).fill(""),
+    rearrange: new Array(rearrange.length).fill(""),
+    composition: "",
+    submitted:false,
+  };
+
+  let totalSeconds = 45*60;
+  let timerInterval = null;
+  let synthVoiceReady = false;
+
+  // ---------- HELPERS ----------
+  function el(tag, cls, html){
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html!==undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){
+      alert("Trình duyệt này chưa hỗ trợ đọc tiếng Anh (text-to-speech). Em hãy nhờ cô giáo đọc to câu này nhé: \\n" + text);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ---------- RENDER: LISTENING ----------
+  function renderListening(){
+    const wrap = document.getElementById('listeningQuestions');
+    wrap.innerHTML = "";
+    listening.forEach((item, i)=>{
+      const block = el('div','q-block');
+      const head = el('div','q-head');
+      head.appendChild(el('div','q-num', i+1));
+      head.appendChild(el('div','q-text', item.q));
+      block.appendChild(head);
+
+      const playBtn = el('button','play-audio','🔊 Nghe câu');
+      playBtn.onclick = ()=> speak(item.audio);
+      block.appendChild(playBtn);
+
+      const opts = el('div','options');
+      item.options.forEach((opt, oi)=>{
+        const label = el('label','opt');
+        label.innerHTML = `<input type="radio" name="listen${i}"> ${String.fromCharCode(65+oi)}. ${opt}`;
+        label.querySelector('input').onclick = ()=>{
+          state.listening[i] = oi;
+          [...opts.children].forEach(c=>c.classList.remove('selected'));
+          label.classList.add('selected');
+        };
+        opts.appendChild(label);
+      });
+      block.appendChild(opts);
+      wrap.appendChild(block);
+    });
+  }
+
+  // ---------- RENDER: READING ----------
+  function renderReading(){
+    const wrap = document.getElementById('readingContent');
+    wrap.innerHTML = "";
+    let qIndex = 0;
+    readingPassages.forEach((p, pi)=>{
+      wrap.appendChild(el('div','passage','📄 ' + p.text));
+      p.questions.forEach((item)=>{
+        const localIndex = qIndex;
+        const block = el('div','q-block');
+        const head = el('div','q-head');
+        head.appendChild(el('div','q-num', localIndex+1));
+        head.appendChild(el('div','q-text', item.q));
+        block.appendChild(head);
+
+        const opts = el('div','options');
+        item.options.forEach((opt, oi)=>{
+          const label = el('label','opt');
+          label.innerHTML = `<input type="radio" name="read${localIndex}"> ${String.fromCharCode(65+oi)}. ${opt}`;
+          label.querySelector('input').onclick = ()=>{
+            state.reading[localIndex] = oi;
+            [...opts.children].forEach(c=>c.classList.remove('selected'));
+            label.classList.add('selected');
+          };
+          opts.appendChild(label);
+        });
+        block.appendChild(opts);
+        wrap.appendChild(block);
+        qIndex++;
+      });
+    });
+  }
+
+  // ---------- RENDER: WRITING ----------
+  function renderWriting(){
+    const wrap = document.getElementById('writingContent');
+    wrap.innerHTML = "";
+
+    wrap.appendChild(el('h3','', "A. Điền từ còn thiếu"));
+    fillBlanks.forEach((item, i)=>{
+      const block = el('div','q-block');
+      const head = el('div','q-head');
+      head.appendChild(el('div','q-num', i+1));
+      head.appendChild(el('div','q-text', ''));
+      block.appendChild(head);
+      const row = el('div','fill-row');
+      const parts = item.sentence.split('___');
+      row.appendChild(document.createTextNode(parts[0]));
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.oninput = ()=> state.fill[i] = input.value;
+      row.appendChild(input);
+      row.appendChild(document.createTextNode(parts[1]));
+      block.appendChild(row);
+      wrap.appendChild(block);
+    });
+
+    wrap.appendChild(el('h3','', "B. Sắp xếp thành câu đúng"));
+    rearrange.forEach((item, i)=>{
+      const block = el('div','q-block');
+      const head = el('div','q-head');
+      head.appendChild(el('div','q-num', i+1));
+      head.appendChild(el('div','q-text', ''));
+      block.appendChild(head);
+      const words = el('div','scramble-words');
+      item.words.forEach(w=> words.appendChild(el('span','chip', w)));
+      block.appendChild(words);
+      const inputWrap = el('div','rearrange-input');
+      const input = document.createElement('input');
+      input.type='text';
+      input.placeholder="Viết lại thành câu hoàn chỉnh...";
+      input.oninput = ()=> state.rearrange[i] = input.value;
+      inputWrap.appendChild(input);
+      block.appendChild(inputWrap);
+      wrap.appendChild(block);
+    });
+
+    wrap.appendChild(el('h3','', "C. Viết đoạn văn ngắn"));
+    const block = el('div','q-block');
+    block.appendChild(el('div','q-text','Viết 3-4 câu giới thiệu về gia đình em (tên, số người, nghề nghiệp...).'));
+    const ta = document.createElement('textarea');
+    ta.placeholder = "Ví dụ: There are four people in my family...";
+    ta.oninput = ()=> state.composition = ta.value;
+    block.appendChild(ta);
+    block.appendChild(el('div','hint','✏️ Phần này sẽ do giáo viên chấm điểm.'));
+    wrap.appendChild(block);
+  }
+
+  // ---------- RENDER: SPEAKING ----------
+  function renderSpeaking(){
+    const wrap = document.getElementById('speakingContent');
+    wrap.innerHTML = "";
+    speaking.forEach((item, i)=>{
+      const card = el('div','speak-card');
+      card.appendChild(el('h3','', (i+1) + '. ' + item.title));
+      card.appendChild(el('p','', item.prompt));
+      const timerRow = el('div','speak-timer');
+      const clock = el('span','clock', formatTime(item.seconds));
+      const btn = el('button','mini-btn','▶ Bắt đầu nói');
+      let remain = item.seconds;
+      let iv = null;
+      btn.onclick = ()=>{
+        if(iv){ clearInterval(iv); iv=null; btn.textContent='▶ Bắt đầu nói'; remain=item.seconds; clock.textContent=formatTime(remain); return; }
+        btn.textContent = '⏸ Đang nói...';
+        iv = setInterval(()=>{
+          remain--;
+          clock.textContent = formatTime(remain);
+          if(remain<=0){ clearInterval(iv); iv=null; btn.textContent='✓ Đã xong'; clock.textContent='00:00'; }
+        },1000);
+      };
+      timerRow.appendChild(btn);
+      timerRow.appendChild(clock);
+      card.appendChild(timerRow);
+      wrap.appendChild(card);
+    });
+    const note = el('div','note-box','👩‍🏫 Giáo viên lắng nghe trực tiếp và đánh dấu vào phiếu chấm: phát âm rõ ràng, đủ ý, tự tin.');
+    wrap.appendChild(note);
+  }
+
+  function formatTime(s){
+    const m = Math.floor(s/60).toString().padStart(2,'0');
+    const sec = (s%60).toString().padStart(2,'0');
+    return m+':'+sec;
+  }
+
+  // ---------- NAVIGATION ----------
+  const screens = ['intro','listening','reading','writing','speaking','results'];
+  function showScreen(name){
+    screens.forEach(s=>{
+      document.getElementById('screen-'+s).classList.toggle('hidden', s!==name);
+    });
+    const map = {listening:1, reading:2, writing:3, speaking:4};
+    document.querySelectorAll('.stop').forEach(stop=>{
+      const n = parseInt(stop.dataset.stop);
+      stop.classList.remove('active','done');
+      if(map[name] && n < map[name]) stop.classList.add('done');
+      if(map[name] && n === map[name]) stop.classList.add('active');
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  document.getElementById('startBtn').onclick = ()=>{
+    renderListening();
+    renderReading();
+    renderWriting();
+    renderSpeaking();
+    startTimer();
+    showScreen('listening');
+  };
+  document.getElementById('toReading').onclick = ()=> showScreen('reading');
+  document.getElementById('toListeningBack').onclick = ()=> showScreen('listening');
+  document.getElementById('toWriting').onclick = ()=> showScreen('writing');
+  document.getElementById('toReadingBack').onclick = ()=> showScreen('reading');
+  document.getElementById('toSpeaking').onclick = ()=> showScreen('speaking');
+  document.getElementById('toWritingBack').onclick = ()=> showScreen('writing');
+  document.getElementById('submitBtn').onclick = ()=> finishTest();
+  document.getElementById('restartBtn').onclick = ()=> location.reload();
+  document.getElementById('reviewBtn').onclick = ()=> showScreen('listening');
+
+  // ---------- TIMER ----------
+  function startTimer(){
+    updateTimerDisplay();
+    timerInterval = setInterval(()=>{
+      totalSeconds--;
+      updateTimerDisplay();
+      if(totalSeconds<=0){
+        clearInterval(timerInterval);
+        finishTest();
+      }
+    },1000);
+  }
+  function updateTimerDisplay(){
+    const d = document.getElementById('timerDisplay');
+    d.textContent = formatTime(Math.max(totalSeconds,0));
+    d.classList.toggle('low', totalSeconds<=300);
+  }
+
+  // ---------- SCORING ----------
+  function finishTest(){
+    if(state.submitted) return;
+    state.submitted = true;
+    if(timerInterval) clearInterval(timerInterval);
+
+    let listenCorrect = 0;
+    listening.forEach((item,i)=>{ if(state.listening[i]===item.correct) listenCorrect++; });
+
+    let readCorrect = 0;
+    let qi=0;
+    readingPassages.forEach(p=> p.questions.forEach(item=>{
+      if(state.reading[qi]===item.correct) readCorrect++;
+      qi++;
+    }));
+
+    let fillCorrect = 0;
+    fillBlanks.forEach((item,i)=>{
+      if((state.fill[i]||'').trim().toLowerCase() === item.answer) fillCorrect++;
+    });
+
+    let rearrangeCorrect = 0;
+    rearrange.forEach((item,i)=>{
+      const normalized = (state.rearrange[i]||'').trim().toLowerCase().replace(/[.!]/g,'');
+      if(normalized === item.answer) rearrangeCorrect++;
+    });
+
+    const writingCorrect = fillCorrect + rearrangeCorrect;
+    const totalAuto = listening.length + state.reading.length + fillBlanks.length + rearrange.length;
+    const totalCorrect = listenCorrect + readCorrect + writingCorrect;
+    const pct = Math.round((totalCorrect/totalAuto)*100);
+
+    document.getElementById('scoreCircle').style.setProperty('--pct', pct);
+    document.getElementById('scoreText').textContent = pct + '%';
+    document.getElementById('scoreSub').textContent = totalCorrect + '/' + totalAuto + ' câu đúng (phần tự động chấm)';
+
+    let greeting, emoji;
+    if(pct>=90){ greeting='Xuất sắc! Em học rất giỏi! 🌟'; emoji='🏆'; }
+    else if(pct>=70){ greeting='Rất tốt! Cố gắng thêm chút nữa nhé! 👍'; emoji='🎉'; }
+    else if(pct>=50){ greeting='Khá tốt! Ôn lại một chút là em sẽ giỏi hơn! 💪'; emoji='🙂'; }
+    else{ greeting='Cố lên nào! Ôn lại bài và thử lại nhé! 🌱'; emoji='📚'; }
+    document.getElementById('resultGreeting').textContent = greeting;
+    document.getElementById('resultEmoji').textContent = emoji;
+
+    const grid = document.getElementById('breakdownGrid');
+    grid.innerHTML = "";
+    const items = [
+      {emoji:'🎧', val:listenCorrect+'/'+listening.length, lbl:'NGHE'},
+      {emoji:'📖', val:readCorrect+'/'+state.reading.length, lbl:'ĐỌC'},
+      {emoji:'✏️', val:writingCorrect+'/'+(fillBlanks.length+rearrange.length), lbl:'VIẾT (trắc nghiệm)'},
+      {emoji:'🗣️', val:'GV chấm', lbl:'NÓI'},
+    ];
+    items.forEach(it=>{
+      const box = el('div','bd-item');
+      box.appendChild(el('div','emoji', it.emoji));
+      box.appendChild(el('div','val', it.val));
+      box.appendChild(el('div','lbl', it.lbl));
+      grid.appendChild(box);
+    });
+
+    showScreen('results');
+  }
+
+})();
+</script>
+</body>
+</html>
